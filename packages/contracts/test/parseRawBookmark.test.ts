@@ -32,7 +32,7 @@ const sparseChrome: RawBookmark = {
   platform: 'chrome',
   sourceId: 'chrome-bookmark-9f2c',
   title: 'Siraf — visual bookmark manager',
-  url: 'https://siraf.app',
+  url: 'https://getsiraf.com',
 };
 
 describe('parseRawBookmark', () => {
