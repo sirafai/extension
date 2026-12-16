@@ -1,0 +1,14 @@
+{
+  "name": "@siraf/tsconfig",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "files": [
+    "base.json",
+    "css-modules.d.ts"
+  ],
+  "exports": {
+    "./base.json": "./base.json",
+    "./css-modules.d.ts": "./css-modules.d.ts"
+  }
+}

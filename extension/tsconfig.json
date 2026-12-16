@@ -1,0 +1,15 @@
+{
+  // Extends WXT's generated config (`wxt prepare` → `.wxt/`) so the entrypoints
+  // get chrome + WXT globals + DOM, then layers Siraf's extra strictness on top.
+  // Covers the framework-free `lib/` + bun:test suites AND the WXT entrypoints.
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "moduleDetection": "force",
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "isolatedModules": true
+  },
+  "include": ["lib", "test", "entrypoints", "wxt.config.ts", ".wxt/wxt.d.ts"]
+}

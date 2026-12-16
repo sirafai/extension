@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Siraf</title>
+    <style>
+      /* THE APP'S OWN LANGUAGE, in a popup (redesign 2026-12-15).
+       *
+       * The tokens are the desktop's (`packages/ui/src/styles/globals.css`),
+       * copied rather than imported: this is a hand-built 320px page with no
+       * Tailwind, and the dozen values it uses are easier to keep in step than a
+       * stylesheet pipeline is to ship in an MV3 bundle. Light or dark follows
+       * the system — an extension cannot read the app's own theme choice.
+       * Vazirmatn is bundled (public/), as in the app; Persian is the first
+       * audience and Chrome's fallback Persian face is not it. */
+      @font-face {
+        font-family: 'Vazirmatn';
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url(/Vazirmatn-Variable.woff2) format('woff2-variations');
+      }
+      :root {
+        color-scheme: light dark;
+        --background: oklch(0.985 0.001 286.376);
+        --foreground: oklch(0.247 0.006 258.361);
+        --card: oklch(1 0 0);
+        --muted: oklch(0.961 0.001 286.375);
+        --muted-foreground: oklch(0.506 0.01 264.477);
+        --border: oklch(0.922 0.003 264.542);
+        --primary: oklch(0.205 0 0);
+        --primary-foreground: oklch(0.985 0 0);
+        --secondary: oklch(0.955 0.001 286.375);
+        --secondary-hover: oklch(0.93 0.001 286.375);
+        --destructive: oklch(0.577 0.215 27.325);
+        --success: oklch(0.56 0.13 155);
+        --warning: oklch(0.62 0.14 70);
+        --radius: 0.75rem;
+        --ui-font: 'Inter Variable', -apple-system, system-ui, 'Vazirmatn', sans-serif;
+      }
+      :root:lang(fa) {
+        --ui-font: 'Vazirmatn', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --background: oklch(0.18 0 0);
+          --foreground: oklch(0.9241 0.0038 271.4);
+          --card: oklch(0.2477 0.0022 271.1);
+          --muted: oklch(0.2674 0.0026 271.1);
+          --muted-foreground: oklch(0.6727 0.0053 271.2);
+          --border: oklch(0.3596 0.0051 270.9);
+          --primary: oklch(0.9241 0.0038 271.4);
+          --primary-foreground: oklch(0.18 0 0);
+          --secondary: oklch(0.2674 0.0026 271.1);
+          --secondary-hover: oklch(0.31 0.003 271.1);
+          --destructive: oklch(0.704 0.191 22.216);
+          --success: oklch(0.72 0.14 155);
+          --warning: oklch(0.78 0.13 75);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        width: 320px;
+        background: var(--background);
+        color: var(--foreground);
+        font: 13px/1.55 var(--ui-font);
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+      /* The masthead: the name, and the one fact the reader opens a popup for. */
+      .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 2px 0; }
+      .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+      .brand img { width: 20px; height: 20px; border-radius: 6px; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 2px 10px; border-radius: 999px;
+        background: var(--muted); color: var(--muted-foreground);
+        font-size: 12px; white-space: nowrap;
+      }
+      .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+      .pill.ok { color: var(--success); }
+      .pill.wait { color: var(--warning); }
+      .pill.bad { color: var(--destructive); }
+
+      /* ONE STATE CARD: what is true now, and the one thing to do about it. */
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px;
+        display: grid;
+        grid-template-columns: 32px 1fr;
+        column-gap: 12px;
+        row-gap: 10px;
+        align-items: start;
+      }
+      .glyph {
+        width: 32px; height: 32px; border-radius: 10px;
+        display: grid; place-items: center;
+        background: var(--muted); color: var(--muted-foreground);
+      }
+      .glyph svg { width: 18px; height: 18px; }
+      .card.ok .glyph { color: var(--success); }
+      .card.wait .glyph { color: var(--warning); }
+      .card.bad .glyph { color: var(--destructive); }
+      .card h2 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; }
+      .card p { margin: 2px 0 0; color: var(--muted-foreground); }
+      .card .wide { grid-column: 1 / -1; }
+      .spin { animation: spin 0.9s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+
+      /* The pairing code, big enough to compare at a glance, in Latin letters so
+         it reads the same in both windows. */
+      .code {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 10px 12px; border-radius: calc(var(--radius) * 0.8);
+        background: var(--muted);
+      }
+      .code span { color: var(--muted-foreground); font-size: 12px; }
+      .code strong {
+        direction: ltr; font: 600 20px/1 ui-monospace, 'SF Mono', Menlo, monospace;
+        letter-spacing: 0.12em;
+      }
+      .note { color: var(--muted-foreground); font-size: 12px; margin: 0; }
+
+      /* Sections: a quiet heading, then its controls. */
+      .group { display: flex; flex-direction: column; gap: 8px; padding: 4px 2px 0; }
+      .group h3 { margin: 0; font-size: 12px; font-weight: 500; color: var(--muted-foreground); }
+      .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+      button {
+        font: inherit; font-weight: 500; color: var(--foreground);
+        background: var(--secondary); border: 0; border-radius: calc(var(--radius) * 0.8);
+        padding: 8px 10px; cursor: pointer; white-space: nowrap;
+      }
+      button:hover { background: var(--secondary-hover); }
+      button:focus-visible { outline: 2px solid var(--ring, var(--muted-foreground)); outline-offset: 2px; }
+      button[disabled] { opacity: 0.45; cursor: default; }
+      button.primary { background: var(--primary); color: var(--primary-foreground); }
+      button.primary:hover { opacity: 0.92; }
+      button.block { width: 100%; }
+      .actions { display: flex; gap: 6px; }
+      .actions button { flex: 1; }
+
+      .toggle {
+        display: flex; align-items: flex-start; gap: 8px;
+        font-size: 12px; line-height: 1.45; cursor: pointer; color: var(--foreground);
+      }
+      .toggle input { margin: 2px 0 0; flex: none; accent-color: var(--primary); }
+      .sep { height: 1px; background: var(--border); margin: 2px 0; }
+
+      /* Popup v2: the header's end, the gear, links that read as links. */
+      .top-end { display: flex; align-items: center; gap: 4px; min-width: 0; }
+      .pill #pill-text { overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+      .icon-button {
+        display: grid; place-items: center; width: 28px; height: 28px; padding: 0;
+        background: transparent; color: var(--muted-foreground); border-radius: 8px;
+      }
+      .icon-button:hover { background: var(--secondary); color: var(--foreground); }
+      .icon-button svg { width: 17px; height: 17px; }
+      .link {
+        background: none; padding: 0; font-weight: 500; color: var(--foreground);
+        text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border);
+      }
+      .link:hover { background: none; text-decoration-color: currentColor; }
+      .card .actions.start { justify-content: flex-start; align-items: center; gap: 12px; }
+      .card .actions.start button { flex: none; }
+
+      /* The capture grid: three across, an icon, a name, the shortcut. */
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .tile {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+        min-height: 74px; padding: 10px 4px 8px; white-space: normal; line-height: 1.25;
+        background: var(--card); border: 1px solid var(--border); font-size: 12px;
+      }
+      .tile:hover { background: var(--secondary); }
+      .tile .glyph { width: 26px; height: 26px; background: none; color: var(--foreground); }
+      .tile .glyph svg { width: 20px; height: 20px; }
+      .tile .key { min-height: 14px; font-size: 10.5px; color: var(--muted-foreground); direction: ltr; letter-spacing: 0.04em; }
+      .grid.working { opacity: 0.55; pointer-events: none; }
+      .grid-result:empty { display: none; }
+      .grid-result.ok { color: var(--success); }
+      .grid-result.bad { color: var(--destructive); }
+
+      /* The page in front is a save: a line, and "Download media" when its
+         pictures or video are not on this Mac yet. */
+      .media-row {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+        padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius);
+        background: var(--card); color: var(--muted-foreground); font-size: 12px;
+      }
+      .media-row .glyph { width: 22px; height: 22px; background: none; color: var(--success); }
+      .media-row .glyph svg { width: 16px; height: 16px; }
+      .media-row button { margin-top: 2px; }
+      .media-row[hidden] { display: none; }
+
+      /* Settings (the gear): a switch per source, one honest line each. */
+      .settings { display: flex; flex-direction: column; gap: 2px; padding: 2px; }
+      .settings h3 { margin: 4px 0 6px; font-size: 12px; font-weight: 500; color: var(--muted-foreground); }
+      .switch-row {
+        display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+        padding: 10px 0; border-bottom: 1px solid var(--border); cursor: pointer;
+      }
+      .switch-row:last-of-type { border-bottom: 0; }
+      .switch-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+      .switch-text strong { font-weight: 600; font-size: 13px; }
+      .switch-note { font-size: 11.5px; color: var(--muted-foreground); line-height: 1.5; }
+      .switch-note.warn { color: var(--warning); }
+      .switch {
+        appearance: none; flex: none; margin: 2px 0 0; width: 32px; height: 18px; border-radius: 999px;
+        background: var(--border); position: relative; cursor: pointer; transition: background 0.15s ease;
+      }
+      .switch::after {
+        content: ''; position: absolute; top: 2px; inset-inline-start: 2px; width: 14px; height: 14px;
+        border-radius: 50%; background: var(--card); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        transition: inset-inline-start 0.15s ease;
+      }
+      .switch:checked { background: var(--primary); }
+      .switch:checked::after { inset-inline-start: 16px; }
+      .switch:disabled { opacity: 0.45; cursor: default; }
+      @media (prefers-reduced-motion: reduce) { .switch, .switch::after { transition: none; } }
+      .shortcut-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+      .shortcut { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+      .shortcut kbd { font: 500 11px/1.4 ui-monospace, 'SF Mono', Menlo, monospace; direction: ltr; color: var(--muted-foreground); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- Filled by main.ts: the catalog is also what stamps `dir` and `lang`,
+           which markup cannot reach (ADR-0010). -->
+      <header class="top">
+        <div class="brand"><img src="/icon.png" alt="" /><span id="heading"></span></div>
+        <div class="top-end">
+          <span class="pill" id="pill"><span class="dot"></span><span id="pill-text"></span></span>
+          <button class="icon-button" id="gear" type="button" hidden></button>
+        </div>
+      </header>
+      <div id="app"></div>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

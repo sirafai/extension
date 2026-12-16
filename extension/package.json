@@ -1,0 +1,31 @@
+{
+  "name": "@siraf/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "dev:experimental": "wxt --mode experimental",
+    "build": "wxt build",
+    "build:experimental": "wxt build --mode experimental",
+    "build:instagram": "SIRAF_INSTAGRAM=1 wxt build",
+    "verify:firewall": "bun run build && node scripts/verify-firewall.mjs",
+    "zip": "wxt zip",
+    "lint": "eslint .",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@siraf/eslint-config": "*",
+    "@siraf/tsconfig": "*",
+    "@types/bun": "^1",
+    "@types/chrome": "^0.2.0",
+    "eslint": "^9",
+    "typescript": "^5",
+    "wxt": "^0.20.27"
+  },
+  "dependencies": {
+    "@siraf/contracts": "*"
+  },
+  "license": "MIT"
+}

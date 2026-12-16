@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Siraf</title>
+    <style>
+      /* Popup v2's "Add file", on a page of its own: a file dialog opened from a
+         popup closes the popup, and the pick with it. Same tokens as the popup. */
+      @font-face {
+        font-family: 'Vazirmatn';
+        font-weight: 100 900;
+        font-display: block;
+        src: url(/Vazirmatn-Variable.woff2) format('woff2-variations');
+      }
+      :root {
+        color-scheme: light dark;
+        --background: oklch(0.985 0.001 286.376);
+        --foreground: oklch(0.247 0.006 258.361);
+        --card: oklch(1 0 0);
+        --muted-foreground: oklch(0.506 0.01 264.477);
+        --border: oklch(0.922 0.003 264.542);
+        --primary: oklch(0.205 0 0);
+        --primary-foreground: oklch(0.985 0 0);
+        --success: oklch(0.56 0.13 155);
+        --destructive: oklch(0.577 0.215 27.325);
+        --ui-font: 'Inter Variable', -apple-system, system-ui, 'Vazirmatn', sans-serif;
+      }
+      :root:lang(fa) { --ui-font: 'Vazirmatn', sans-serif; }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --background: oklch(0.18 0 0);
+          --foreground: oklch(0.9241 0.0038 271.4);
+          --card: oklch(0.2477 0.0022 271.1);
+          --muted-foreground: oklch(0.6727 0.0053 271.2);
+          --border: oklch(0.3596 0.0051 270.9);
+          --primary: oklch(0.9241 0.0038 271.4);
+          --primary-foreground: oklch(0.18 0 0);
+          --success: oklch(0.72 0.14 155);
+          --destructive: oklch(0.704 0.191 22.216);
+        }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--background); color: var(--foreground); font: 14px/1.55 var(--ui-font); }
+      main { width: min(480px, 92vw); display: flex; flex-direction: column; gap: 14px; }
+      h1 { margin: 0; font-size: 20px; font-weight: 600; }
+      p { margin: 0; color: var(--muted-foreground); }
+      .drop {
+        display: grid; place-items: center; gap: 10px; padding: 36px 16px; text-align: center;
+        border: 1.5px dashed var(--border); border-radius: 0.75rem; background: var(--card);
+      }
+      .drop.over { border-color: var(--foreground); }
+      button { font: inherit; font-weight: 500; border: 0; border-radius: 0.6rem; padding: 8px 14px; cursor: pointer; background: var(--primary); color: var(--primary-foreground); }
+      ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+      li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 0.6rem; background: var(--card); border: 1px solid var(--border); }
+      li .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; }
+      li .ok { color: var(--success); }
+      li .bad { color: var(--destructive); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="title"></h1>
+      <p id="body"></p>
+      <label class="drop" id="drop">
+        <span id="hint"></span>
+        <button type="button" id="choose"></button>
+        <input type="file" id="input" multiple accept="image/*,video/mp4,video/quicktime,.pdf" hidden />
+      </label>
+      <ul id="list"></ul>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  // Build profile for the just-in-time TS package. Consumers import the raw
+  // `src/*.ts` (see package `exports`), so this emit is a build-graph artifact
+  // (types + JS for tooling / Turbo caching), not the published entrypoint.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src"
+  },
+  "include": ["src"],
+  "exclude": ["test", "**/*.test.ts"]
+}
